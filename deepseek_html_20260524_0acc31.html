@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gym Health Daily – Latest Gym &amp; Fitness News</title>
+    <meta name="description" content="Your daily source for gym health news, workouts, nutrition, supplements, and fitness industry updates.">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --primary: #e63946;
+            --secondary: #457b9d;
+            --card-bg: #f8f9fa;
+            --border: #dee2e6;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --star-color: #f4c542;
+            color-scheme: light;
+        }
+        .dark {
+            --bg: #1a1a2e;
+            --text: #e0e0e0;
+            --primary: #ff6b6b;
+            --secondary: #74b9ff;
+            --card-bg: #16213e;
+            --border: #2a2a4a;
+            --shadow: 0 2px 12px rgba(0,0,0,0.5);
+            --star-color: #ffd93d;
+            color-scheme: dark;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            padding: 0 1rem 2rem;
+        }
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--bg); border-bottom: 1px solid var(--border);
+            padding: 0.75rem 0; margin-bottom: 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .site-name {
+            font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;
+            color: var(--primary); text-decoration: none;
+        }
+        .controls { display: flex; align-items: center; gap: 0.5rem; position: relative; }
+        button {
+            background: none; border: 1px solid var(--border); color: var(--text);
+            border-radius: 6px; padding: 0.5rem; cursor: pointer; font-size: 1.2rem;
+            min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        button:hover { background: var(--card-bg); }
+        button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .lang-dropdown {
+            position: absolute; top: 100%; right: 0; width: 280px; max-height: 70vh;
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 8px; box-shadow: var(--shadow); overflow-y: auto;
+            display: none; z-index: 200; padding: 0.5rem 0; margin-top: 0.5rem;
+        }
+        .lang-dropdown.open { display: block; }
+        .lang-search {
+            width: calc(100% - 2rem); margin: 0.5rem 1rem; padding: 0.5rem;
+            border: 1px solid var(--border); border-radius: 4px;
+            background: var(--bg); color: var(--text); font-size: 0.95rem;
+        }
+        .lang-group {
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.25rem 1rem; color: var(--secondary); font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .lang-option {
+            background: none; border: none; width: 100%; text-align: left;
+            padding: 0.6rem 1rem; font-size: 1rem; cursor: pointer;
+            color: var(--text); display: flex; justify-content: space-between;
+            align-items: center;
+        }
+        .lang-option:hover { background: var(--border); }
+        .lang-option.active { font-weight: bold; }
+        .lang-option .check { color: var(--primary); margin-left: 0.5rem; }
+        /* Hamburger menu for mobile */
+        .mobile-menu { display: none; flex-direction: column; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-top: 0.5rem; }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a { color: var(--text); text-decoration: none; padding: 0.5rem 0; }
+        /* Bento grid */
+        .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .news-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+        .news-card img { width: 100%; height: 200px; object-fit: cover; }
+        .news-card-content { padding: 1rem; }
+        .news-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; line-height: 1.3; }
+        .news-card time { font-size: 0.85rem; color: var(--secondary); }
+        /* Article page */
+        article { max-width: 800px; margin: 0 auto; }
+        article h1 { font-size: 2.2rem; margin-bottom: 1rem; }
+        .article-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; color: var(--secondary); }
+        .article-image { border-radius: 12px; width: 100%; height: auto; margin-bottom: 1rem; }
+        figcaption { font-size: 0.9rem; color: var(--secondary); text-align: center; margin-bottom: 1.5rem; }
+        .author-box { display: flex; align-items: center; gap: 1rem; background: var(--card-bg); padding: 1rem; border-radius: 12px; margin-bottom: 2rem; }
+        .author-box img { border-radius: 50%; width: 64px; height: 64px; }
+        .product-table-section { margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+        th, td { padding: 0.75rem; border: 1px solid var(--border); text-align: left; }
+        th { background: var(--card-bg); font-weight: 600; }
+        .price { white-space: nowrap; }
+        .rating { color: var(--star-color); }
+        .amazon-btn { background: var(--primary); color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; text-decoration: none; font-size: 0.9rem; display: inline-block; text-align: center; }
+        .amazon-btn:hover { opacity: 0.9; }
+        /* Cookie banner */
+        .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); border-top: 1px solid var(--border); padding: 1rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: center; z-index: 300; display: none; }
+        .cookie-banner.show { display: flex; }
+        /* Dark mode toggle */
+        .dark-btn { font-size: 1.2rem; }
+        /* RTL overrides */
+        html[dir="rtl"] { direction: rtl; text-align: right; }
+        html[dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+        html[dir="rtl"] .lang-option { text-align: right; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="site-name" id="siteName">Gym Health Daily</a>
+        <div class="controls">
+            <button class="dark-btn" id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+            <div style="position:relative;">
+                <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">🌐 <span id="currentLangName">English</span></button>
+                <div class="lang-dropdown" id="langDropdown" role="listbox">
+                    <input type="text" class="lang-search" id="langSearch" placeholder="Search language…" aria-label="Search language">
+                    <div class="lang-group">Most Popular</div>
+                    <button class="lang-option active" data-lang="en" role="option" aria-selected="true"><span lang="en">English</span> <span class="check">✓</span></button>
+                    <button class="lang-option" data-lang="es" role="option" aria-selected="false"><span lang="es">Español</span></button>
+                    <button class="lang-option" data-lang="ar" role="option" aria-selected="false"><span lang="ar">العربية</span></button>
+                    <button class="lang-option" data-lang="fr" role="option" aria-selected="false"><span lang="fr">Français</span></button>
+                    <button class="lang-option" data-lang="zh" role="option" aria-selected="false"><span lang="zh">中文</span></button>
+                    <div class="lang-group">More languages (demo)</div>
+                </div>
+            </div>
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">☰</button>
+        </div>
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2 style="font-size: 2rem; margin-bottom: 1.5rem;" id="latestHeadline">Latest News</h2>
+            <div class="bento-grid">
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop" alt="Person lifting weights" loading="lazy">
+                    <div class="news-card-content">
+                        <time datetime="2026-05-24">May 24, 2026</time>
+                        <h3>Optimal Pre-Workout Nutrition Breakthrough</h3>
+                        <p>New study reveals the perfect timing and ratio for maximizing gym performance.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop" alt="Gym equipment" loading="lazy">
+                    <div class="news-card-content">
+                        <time datetime="2026-05-24">May 24, 2026</time>
+                        <h3>Smart Gym Equipment Sales Surge</h3>
+                        <p>Connected dumbbells and AI-powered machines dominate the market.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&h=400&fit=crop" alt="Healthy food" loading="lazy">
+                    <div class="news-card-content">
+                        <time datetime="2026-05-23">May 23, 2026</time>
+                        <h3>Diet Trends That Maximize Recovery</h3>
+                        <p>Nutritionists weigh in on the best post-workout meals.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <article id="sample-article">
+            <h1 id="articleTitle">New Study Reveals Optimal Pre-Workout Nutrition for Maximum Gym Performance</h1>
+            <div class="article-meta">
+                <span id="publishedDate">Published: May 24, 2026</span>
+                <span>·</span>
+                <span>5 min read</span>
+            </div>
+            <figure>
+                <img class="article-image" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=675&fit=crop" alt="Athlete preparing pre-workout drink">
+                <figcaption>Photo by <a href="https://unsplash.com/@johnarano" target="_blank" rel="noopener">John Arano</a> on Unsplash</figcaption>
+            </figure>
+            <div id="articleBody">
+                <p>A groundbreaking 2026 meta-analysis published in the <em>Journal of Sports Nutrition</em> confirms that consuming 20 g of whey protein plus 30 g of fast-digesting carbohydrates 30 minutes before training boosts strength output by 12% and reduces muscle soreness by 18%. The study, conducted across 12 countries, emphasizes the importance of timing over total intake. "It’s the anabolic window redefined," says lead researcher Dr. Elena Torres.</p>
+                <p>The findings are already shaking up the supplement industry, with major brands reformulating their pre-workout blends to match the exact ratio. Experts recommend looking for products with minimal fillers and third-party testing for purity.</p>
+            </div>
+
+            <div class="author-box">
+                <img src="https://ui-avatars.com/api/?name=Mark+Fitness&size=64&background=e63946&color=fff" alt="Author headshot" width="64" height="64">
+                <div>
+                    <strong id="authorName">Mark Fitness</strong><br>
+                    <small id="authorBio">Senior fitness correspondent with 10+ years covering sports science and nutrition.</small>
+                </div>
+            </div>
+
+            <!-- Affiliate product table remains, but WITHOUT the disclosure banner -->
+            <div class="product-table-section">
+                <h3>Top Pre-Workout Supplements</h3>
+                <table>
+                    <thead>
+                        <tr><th>#</th><th>Product</th><th>Key Feature</th><th>Rating</th><th>Price</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Optimum Nutrition Gold Standard Pre</td>
+                            <td>200mg caffeine, 3g creatine</td>
+                            <td class="rating">⭐ 4.5</td>
+                            <td class="price">$29.99</td>
+                            <td><a href="https://www.amazon.com/dp/B0EXAMPLE1/?tag=gymhealth-20" class="amazon-btn" rel="nofollow sponsored noopener" target="_blank">Check Price</a></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Cellucor C4 Original</td>
+                            <td>Explosive energy blend</td>
+                            <td class="rating">⭐ 4.4</td>
+                            <td class="price">$24.99</td>
+                            <td><a href="https://www.amazon.com/dp/B0EXAMPLE2/?tag=gymhealth-20" class="amazon-btn" rel="nofollow sponsored noopener" target="_blank">Check Price</a></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Legion Pulse Pre-Workout</td>
+                            <td>All-natural, no artificial sweeteners</td>
+                            <td class="rating">⭐ 4.6</td>
+                            <td class="price">$39.99</td>
+                            <td><a href="https://www.amazon.com/dp/B0EXAMPLE3/?tag=gymhealth-20" class="amazon-btn" rel="nofollow sponsored noopener" target="_blank">Check Price</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </main>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <p id="cookieMsg">🍪 We use cookies to improve your experience. By continuing, you agree to our use of cookies.</p>
+        <button id="cookieAccept" class="amazon-btn">Accept</button>
+        <button id="cookieSettings" style="background:var(--border); color:var(--text);">Settings</button>
+    </div>
+
+    <script>
+        (function() {
+            const translations = {
+                en: { siteName: 'Gym Health Daily', langName: 'English', latest: 'Latest News', articleTitle: 'New Study Reveals Optimal Pre-Workout Nutrition for Maximum Gym Performance', publishedDate: 'Published: May 24, 2026', authorBio: 'Senior fitness correspondent with 10+ years covering sports science and nutrition.', cookieMsg: '🍪 We use cookies to improve your experience.', dir: 'ltr' },
+                es: { siteName: 'Gym Health Diario', langName: 'Español', latest: 'Últimas Noticias', articleTitle: 'Nuevo estudio revela la nutrición pre-entrenamiento óptima', publishedDate: 'Publicado: 24 de mayo de 2026', authorBio: 'Corresponsal sénior de fitness con más de 10 años cubriendo ciencia del deporte.', cookieMsg: '🍪 Usamos cookies para mejorar tu experiencia.', dir: 'ltr' },
+                ar: { siteName: 'صحة الجيم اليومية', langName: 'العربية', latest: 'آخر الأخبار', articleTitle: 'دراسة جديدة تكشف عن التغذية المثلى قبل التمرين', publishedDate: 'نُشر: 24 مايو 2026', authorBio: 'مراسل أول للياقة البدنية مع 10+ سنوات من تغطية علوم الرياضة.', cookieMsg: '🍪 نستخدم ملفات تعريف الارتباط لتحسين تجربتك.', dir: 'rtl' },
+                fr: { siteName: 'Gym Health Quotidien', langName: 'Français', latest: 'Dernières Nouvelles', articleTitle: 'Une nouvelle étude révèle la nutrition pré-entraînement optimale', publishedDate: 'Publié: 24 mai 2026', authorBio: 'Correspondant fitness senior avec 10+ ans de couverture des sciences du sport.', cookieMsg: '🍪 Nous utilisons des cookies pour améliorer votre expérience.', dir: 'ltr' },
+                zh: { siteName: '健身健康日报', langName: '中文', latest: '最新消息', articleTitle: '新研究揭示最佳锻炼前营养以提升健身表现', publishedDate: '发布于: 2026年5月24日', authorBio: '资深健身记者，拥有10年以上运动科学报道经验。', cookieMsg: '🍪 我们使用cookies来改善您的体验。', dir: 'ltr' }
+            };
+
+            let currentLang = localStorage.getItem('preferredLang') || 'en';
+            applyLanguage(currentLang);
+
+            const langBtn = document.getElementById('langBtn');
+            const langDropdown = document.getElementById('langDropdown');
+            const langSearch = document.getElementById('langSearch');
+            const langOptions = document.querySelectorAll('.lang-option');
+            const currentLangName = document.getElementById('currentLangName');
+
+            function updateButtonText(lang) {
+                currentLangName.textContent = translations[lang]?.langName || lang;
+                document.documentElement.lang = lang;
+                document.documentElement.dir = translations[lang]?.dir || 'ltr';
+                langOptions.forEach(opt => {
+                    const isActive = opt.dataset.lang === lang;
+                    opt.classList.toggle('active', isActive);
+                    opt.setAttribute('aria-selected', isActive);
+                    const check = opt.querySelector('.check');
+                    if (check) check.textContent = isActive ? '✓' : '';
+                });
+            }
+
+            function applyLanguage(lang) {
+                const t = translations[lang] || translations.en;
+                document.getElementById('siteName').textContent = t.siteName;
+                document.getElementById('latestHeadline').textContent = t.latest;
+                document.getElementById('articleTitle').textContent = t.articleTitle;
+                document.getElementById('publishedDate').textContent = t.publishedDate;
+                document.getElementById('authorBio').textContent = t.authorBio;
+                document.getElementById('cookieMsg').textContent = t.cookieMsg;
+                updateButtonText(lang);
+                currentLang = lang;
+                localStorage.setItem('preferredLang', lang);
+            }
+
+            langBtn.addEventListener('click', () => {
+                const expanded = langBtn.getAttribute('aria-expanded') === 'true';
+                langBtn.setAttribute('aria-expanded', !expanded);
+                langDropdown.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!langBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+                    langDropdown.classList.remove('open');
+                    langBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            langDropdown.addEventListener('click', (e) => {
+                const option = e.target.closest('.lang-option');
+                if (option) {
+                    const lang = option.dataset.lang;
+                    applyLanguage(lang);
+                    langDropdown.classList.remove('open');
+                    langBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            langSearch.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                langOptions.forEach(opt => {
+                    const name = opt.textContent.trim().toLowerCase();
+                    opt.style.display = name.includes(term) ? '' : 'none';
+                });
+            });
+
+            const darkToggle = document.getElementById('darkToggle');
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark');
+                darkToggle.textContent = '☀️';
+            }
+            darkToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark');
+                const isDark = document.body.classList.contains('dark');
+                darkToggle.textContent = isDark ? '☀️' : '🌙';
+                localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+            });
+
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            hamburgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+
+            const cookieBanner = document.getElementById('cookieBanner');
+            if (!localStorage.getItem('cookieConsent')) {
+                cookieBanner.classList.add('show');
+            }
+            document.getElementById('cookieAccept').addEventListener('click', () => {
+                localStorage.setItem('cookieConsent', 'accepted');
+                cookieBanner.classList.remove('show');
+            });
+            document.getElementById('cookieSettings').addEventListener('click', () => {
+                alert('Cookie settings demo: all cookies are necessary.');
+            });
+        })();
+    </script>
+</body>
+</html>
